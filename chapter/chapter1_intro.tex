@@ -1,0 +1,108 @@
+\chapter{绪论}
+\label{chap:intro}
+
+本模板只提供学位论文的排版框架，不包含任何真实论文内容。本章文字均为占位示例，用于检查章、节、公式、图表、算法、脚注与参考文献的排版效果。请在写作时删除示例内容，替换为自己的正文。
+
+\section{模板使用说明}
+\label{sec:usage}
+
+使用本模板的基本流程如下：
+\begin{enumerate}
+    \item 在 \texttt{main.tex} 顶部的“论文信息”区域填写题目、作者、导师、学科专业与答辩日期；
+    \item 在 \texttt{chapter/} 目录中替换各章正文，并保留或自行调整章、节标题；
+    \item 在 \texttt{references.bib} 中维护参考文献条目，并在正文中使用 \verb|\cite| 引用；
+    \item 使用 XeLaTeX 编译，并通过 Biber 处理参考文献；
+    \item 在提交前检查封面、摘要、目录、页眉页脚与参考文献是否完整。
+\end{enumerate}
+
+正文标题、段落缩进、行距、页码与页眉页脚均由 \texttt{hust\_thesis.cls} 统一控制。一般来说，不需要在章节文件中重复设置版式，只需专注于内容本身。
+
+\section{常用排版元素}
+\label{sec:elements}
+
+本节演示模板中常用的排版元素。所有文字与数据均为示例，不代表任何真实研究结果。
+
+\subsection{公式与交叉引用}
+\label{sec:equation}
+
+公式使用 \texttt{equation} 环境编写，编号格式为“章.序号”。例如：
+\begin{equation}
+    \label{eq:example}
+    y = a x + b,
+\end{equation}
+其中 $x$ 为输入变量，$y$ 为输出结果，$a$ 与 $b$ 为示例参数。式~\eqref{eq:example} 可以通过 \verb|\eqref| 或 \verb|\cref| 在正文中引用。
+
+\subsection{插图与表格}
+\label{sec:figures-tables}
+
+\cref{fig:example} 给出了一个使用 TikZ 绘制的简单流程示意。实际写作时，也可以将绘图工具导出的 PDF、PNG 文件通过 \verb|\includegraphics| 插入文档。
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.4cm,
+        box/.style={draw, rounded corners, minimum width=2.2cm, minimum height=0.9cm},
+        arrow/.style={-{Latex[length=2mm]}, thick}
+    ]
+        \node[box] (input) {输入};
+        \node[box, right=of input] (process) {处理};
+        \node[box, right=of process] (output) {输出};
+        \draw[arrow] (input) -- (process);
+        \draw[arrow] (process) -- (output);
+    \end{tikzpicture}
+    \caption{示例图：TikZ 流程示意}
+    \label{fig:example}
+\end{figure}
+
+\cref{tab:example} 演示了三线表的写法。表格数据仅用于说明列对齐和题注格式。
+
+\begin{table}[htbp]
+    \centering
+    \caption{示例表：三线表}
+    \label{tab:example}
+    \begin{tabular}{lcc}
+        \toprule
+        项目 & 数值一 & 数值二 \\
+        \midrule
+        示例甲 & 1 & 2 \\
+        示例乙 & 3 & 4 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{算法、脚注与文献引用}
+\label{sec:algorithm-footnote-citation}
+
+算法~\ref{alg:example} 演示了 \texttt{algorithm2e} 环境。模板已配置输入、输出与行号格式，可在 \texttt{main.tex} 中调整算法字号和题注格式。
+
+\begin{algorithm}[htbp]
+    \caption{示例算法：累加}
+    \label{alg:example}
+    \KwIn{正整数 $n$}
+    \KwOut{累加和 $s$}
+    $s \leftarrow 0$\;
+    \For{$i \leftarrow 1$ \KwTo $n$}{
+        $s \leftarrow s + i$\;
+    }
+    \Return $s$\;
+\end{algorithm}
+
+脚注示例\footnote{这是脚注示例，用于检查脚注编号、缩进与分隔线格式；正式写作时请删除。}用于演示页面底部的注释排版。文献引用采用上标方括号序号，如\cite{example-article}；多条文献可以写作\cite{example-book,example-inproceedings}。
+
+为便于检查不同文献类型的排版效果，模板准备了以下虚构示例：期刊论文\cite{example-article}、会议论文\cite{example-inproceedings}、专著\cite{example-book}、书中章节\cite{example-inbook}、文集章节\cite{example-incollection}、博士学位论文\cite{example-phdthesis}、硕士学位论文\cite{example-mastersthesis}、技术报告\cite{example-techreport}、电子资源\cite{example-misc}和手册\cite{example-manual}。所有条目均为占位示例，正式写作时请删除或替换。
+
+\subsection{列表与强调}
+\label{sec:lists}
+
+模板中的有序列表采用中文括号编号，列表项可直接使用 \texttt{enumerate} 环境：
+\begin{enumerate}
+    \item 第一项示例内容；
+    \item 第二项示例内容。
+\end{enumerate}
+
+正文中的强调可以使用 \verb|\textbf{...}| 或 \verb|\emph{...}|；请避免在 \texttt{.tex} 源文件中使用 Markdown 记号（如双星号、井号标题等）。
+
+\section{本章小结}
+\label{sec:ch1-summary}
+
+本章演示了模板的基本结构与常用排版元素。后续章节均为占位内容，用于检查多章文档的页码、目录、页眉与分页效果。

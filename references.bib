@@ -1,0 +1,128 @@
+% =======================================================
+%  示例参考文献（全部为虚构条目，仅用于演示 biblatex 排版）
+%
+%  覆盖类型：
+%    @article       [J]   期刊论文
+%    @inproceedings [C]   会议论文
+%    @book          [M]   专著
+%    @inbook        [M]   书的章节
+%    @incollection  [M]   文集中的章节
+%    @phdthesis     [D]   博士学位论文
+%    @mastersthesis [D]   硕士学位论文
+%    @techreport    [R]   技术报告
+%    @misc          [EB/OL] 电子资源
+%    @manual        [S]   手册
+%
+%  说明：biblatex 中 @phdthesis / @mastersthesis 是 @thesis 的别名，
+%  @techreport 是 @report 的别名；模板的格式已兼容这些写法。
+%  请删除以下条目，替换为你自己的参考文献。
+%  注意：作者应写全，模板会自动按 maxbibnames 截断并追加“等/et al”。
+% =======================================================
+
+% ---------- 期刊论文 [J] ----------
+@article{example-article,
+  author       = {Doe, Jane and Roe, Richard},
+  title        = {A Fictional Journal Article for Template Demonstration},
+  journaltitle = {Journal of Template Examples},
+  year         = {2024},
+  volume       = {12},
+  number       = {3},
+  pages        = {45--67},
+  doi          = {10.0000/example.2024.001},
+}
+
+% ---------- 会议论文 [C] ----------
+@inproceedings{example-inproceedings,
+  author    = {Example, Alice and Sample, Bob},
+  title     = {A Fictional Conference Paper for Citation Examples},
+  booktitle = {Proceedings of the Conference on Template Examples},
+  year      = {2023},
+  pages     = {100--110},
+  publisher = {Example Press},
+  location  = {Example City},
+  doi       = {10.0000/cte.2023.010},
+}
+
+% ---------- 专著 [M] ----------
+@book{example-book,
+  author    = {Sample, Bob},
+  title     = {A Fictional Book for Bibliography Style Testing},
+  edition   = {Second Edition},
+  publisher = {Example Press},
+  location  = {Example City},
+  year      = {2022},
+  isbn      = {978-0-000000-00-2},
+}
+
+% ---------- 书的章节 [M] ----------
+@inbook{example-inbook,
+  author    = {Writer, Carol},
+  title     = {A Fictional Chapter in an Edited Book},
+  booktitle = {Collected Examples of Template Typesetting},
+  editor    = {Editor, Daniel},
+  publisher = {Example Press},
+  location  = {Example City},
+  year      = {2021},
+  pages     = {10--30},
+  chapter   = {2},
+}
+
+% ---------- 文集中的章节 [M] ----------
+@incollection{example-incollection,
+  author    = {Contributor, Erin},
+  title     = {A Fictional Contribution to a Collection},
+  booktitle = {Essays on Template Typesetting},
+  editor    = {Editor, Frank},
+  publisher = {Example Press},
+  location  = {Example City},
+  year      = {2020},
+  pages     = {50--75},
+}
+
+% ---------- 博士学位论文 [D] ----------
+@phdthesis{example-phdthesis,
+  author      = {Researcher, Grace},
+  title       = {A Fictional Doctoral Dissertation for Template Testing},
+  institution = {Example University},
+  location    = {Example City},
+  year        = {2019},
+}
+
+% ---------- 硕士学位论文 [D] ----------
+@mastersthesis{example-mastersthesis,
+  author      = {Graduate, Henry},
+  title       = {A Fictional Master Thesis for Template Testing},
+  institution = {Example University},
+  location    = {Example City},
+  year        = {2020},
+}
+
+% ---------- 技术报告 [R] ----------
+@techreport{example-techreport,
+  author      = {Engineer, Irene},
+  title       = {A Fictional Technical Report for Template Testing},
+  institution = {Example Research Institute},
+  type        = {Technical Report},
+  number      = {TR-2020-01},
+  location    = {Example City},
+  year        = {2020},
+  url         = {https://example.org/reports/tr-2020-01},
+}
+
+% ---------- 电子资源 [EB/OL] ----------
+@misc{example-misc,
+  author  = {Author, Jack},
+  title   = {A Fictional Online Resource},
+  year    = {2024},
+  url     = {https://example.org/resource},
+}
+
+% ---------- 手册 [S] ----------
+@manual{example-manual,
+  author       = {Organization, Example},
+  title        = {A Fictional Manual for Template Testing},
+  organization = {Example Association},
+  location     = {Example City},
+  year         = {2021},
+  url          = {https://example.org/manual},
+}

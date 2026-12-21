@@ -1,0 +1,11 @@
+% !TEX program = xelatex
+% !TeX compiler = xelatex
+% =======================================================
+%   使用 Word 前置页的 LaTeX 正文入口
+%   编译：xelatex main_word.tex 或 latexmk main_word.tex
+%   输出：main_word.pdf（从中文摘要“I”开始，不含封面与声明）
+%   随后运行：python scripts/merge_pdf.py
+%   或指定文件：python scripts/merge_pdf.py --front frontmatter/frontmatter.pdf --body main_word.pdf --output output/thesis.pdf
+% =======================================================
+\def\wordfrontmatterflag{1}
+\input{main.tex}

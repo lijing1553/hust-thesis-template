@@ -1,0 +1,104 @@
+% =======================================================
+%   目录样式 A（默认样式）
+% =======================================================
+% 由 hust_thesis.cls 在"目录设置"处 \input{toc_style_a} 加载。
+% 1. 只列到二级标题（章、节）——由 cls 的 tocdepth=1 保证
+% 2. 中文宋体、英文/数字 Times New Roman，四号（14pt），行距固定 25 磅；全部左对齐
+% 3. 正文大章条目：加粗，无引导点与页码；摘要/Abstract/致谢/参考文献/附录：加粗并带页码
+% 4. 非罗马数字页码加括号（罗马数字 I、II 等不加）；节条目常规字重
+%    （编号首字符判数字、页码首字符判数字，纯 TeX 实现，不用 xstring——与 hyperref 冲突）
+% 5. 覆盖 ctex 默认 chapter/tocline（默认给章号后加 \hspace{.3em}，与下方
+%    \titlecontents 的 \quad 重复，导致目录章号右移 0.3em，与节号 1.1 不再左对齐）。
+
+\ctexset{
+    chapter = {
+        tocline = {\CTEXifname{\protect\numberline{\CTEXthechapter}}{}#2},
+    }
+}
+
+\RequirePackage{etoolbox}
+\pretocmd{\tableofcontents}{
+    \pagestyle{empty}
+    \begingroup
+    % 强制设置单倍行距，消除 \linespread{1.5} 的影响
+    \linespread{1.0}\selectfont
+    % 设置行距：固定值 25 磅 (bp)
+    \setlength{\baselineskip}{25bp}
+    % 清除段间距
+    \setlength{\parskip}{0pt}
+}{}{}
+\apptocmd{\tableofcontents}{\endgroup\pagestyle{fancy}}{}{}
+
+\renewcommand{\contentsname}{目\quad 录}
+
+% 数字检测（label 版）：\def 原样存储参数（不展开、不受 \protect 影响），
+% \expandafter 展开一次传给 \tocdigitcore；#1 取首 token，#2 定界到 \tocdigitnil，
+% 被读取即消费，不进入排版流。
+% 不用 xstring、不用反引号 \ifnum\`（hyperref 下报错）；
+% 全部宏名不含 @（真实文档 .toc 读取路径下 @ 名会解析出错）。
+\newif\iftocdigit
+\def\tocdigitnil{}
+\protected\def\tocdigitcheck#1{%
+    \def\tocdigitmm{#1}%
+    \expandafter\tocdigitcore\tocdigitmm\tocdigitnil}
+\protected\def\tocdigitcore#1#2\tocdigitnil{%
+    \tocdigitfalse
+    \if\string0#1\tocdigittrue\else
+    \if\string1#1\tocdigittrue\else
+    \if\string2#1\tocdigittrue\else
+    \if\string3#1\tocdigittrue\else
+    \if\string4#1\tocdigittrue\else
+    \if\string5#1\tocdigittrue\else
+    \if\string6#1\tocdigittrue\else
+    \if\string7#1\tocdigittrue\else
+    \if\string8#1\tocdigittrue\else
+    \if\string9#1\tocdigittrue\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi}
+% 数字检测（页码版）：页码剩余为多位数字，#2 须由 \tocdigitfin 显式消费，
+% 否则剩余数字会泄漏进排版流。
+\protected\def\tocdigitfin#1\tocdigitnil{}
+\protected\def\tocpagecheck#1{%
+    \expandafter\tocpagecore#1\tocdigitnil}
+\protected\def\tocpagecore#1#2\tocdigitnil{%
+    \tocdigitfalse
+    \if\string0#1\tocdigittrue\else
+    \if\string1#1\tocdigittrue\else
+    \if\string2#1\tocdigittrue\else
+    \if\string3#1\tocdigittrue\else
+    \if\string4#1\tocdigittrue\else
+    \if\string5#1\tocdigittrue\else
+    \if\string6#1\tocdigittrue\else
+    \if\string7#1\tocdigittrue\else
+    \if\string8#1\tocdigittrue\else
+    \if\string9#1\tocdigittrue\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
+    \tocdigitfin#2\tocdigitnil}
+% 跨组传递的正文章标记（titletoc：编号格式在组内执行，filler 在组外）
+\newif\iftocbodychap
+\def\tocbodychaptrue{\global\let\iftocbodychap\iftrue}
+\def\tocbodychapfalse{\global\let\iftocbodychap\iffalse}
+
+% toc1：宋体加粗四号，固定行距 25bp；正文大章（编号以数字开头）无点线无页码，
+%      摘要/Abstract/致谢/参考文献/附录带页码（非罗马数字加括号）
+\titlecontents{chapter}[0pt]{\addvspace{0pt}\songti\bfseries\fontsize{14pt}{25bp}\selectfont}
+    {\tocbodychapfalse\tocdigitcheck\thecontentslabel
+     \iftocdigit\tocbodychaptrue\fi\thecontentslabel\quad}
+    {\tocbodychapfalse}
+    {\iftocbodychap\else\titlerule*[0.5pc]{.}\tocpagecheck\thecontentspage
+     \iftocdigit(\thecontentspage)\else\thecontentspage\fi\fi}
+% toc2：宋体四号不加粗，左对齐，固定行距 25bp，页码非罗马则加括号
+\titlecontents{section}[0pt]{\addvspace{0pt}\songti\fontsize{14pt}{25bp}\selectfont}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\tocpagecheck\thecontentspage
+     \iftocdigit(\thecontentspage)\else\thecontentspage\fi}
+
+% 小节标题 (虽然 tocdepth=1 不显示，但定义着以防万一)
+\titlecontents{subsection}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao(\thecontentspage)}
+
+% 小小节标题
+\titlecontents{subsubsection}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao(\thecontentspage)}

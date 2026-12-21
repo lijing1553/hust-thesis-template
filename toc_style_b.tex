@@ -1,0 +1,67 @@
+% =======================================================
+%   目录样式 B（备选样式：章标题带“第N章”）
+% =======================================================
+% 由 hust_thesis.cls 在"目录设置"处 \input{toc_style_b} 加载。
+% 1. 正文章条目自动携带"第N章"（来自 ctex name 键），附录条目为"附录N"
+% 2. 节条目缩进两字符；点线引导，页码顶右不加括号
+% 3. 摘要/Abstract 不进目录
+% 4. 目录页无页眉、无页脚、无页码（示例：目录首页由 \chapter* 自动置 plain，
+%    用 \let\ps@plain\ps@empty 令其等同 empty；cls 的 apptocmd 钩子在目录内容
+%    后追加了 \pagestyle{fancy}，故在 flush 前改回 empty）
+
+\ctexset{
+    chapter = {
+        name = {第,章}, % 正文章标题为“第N章　标题”（ctex 语法：前缀,后缀）
+    }
+}
+
+\RequirePackage{etoolbox}
+% 注意：\ps@plain 等内部名含 @；皮肤文件被读取时 @ 为 catcode 12，
+% 必须用 \makeatletter 包裹整个 \pretocmd/\apptocmd，使其负载在读取时按
+% catcode 11 切词，否则运行时 \let\ps@plain\ps@empty 失效并泄漏出文本。
+\makeatletter
+\pretocmd{\tableofcontents}{
+    \begingroup
+    \pagestyle{empty}
+    \makeatletter
+    \let\ps@plain\ps@empty % 目录首页由 \chapter* 自动置 plain，令其等同 empty
+    \makeatother
+    % 强制设置单倍行距，消除 \linespread{1.5} 的影响
+    \linespread{1.0}\selectfont
+    % 设置行距：固定值 25 磅 (bp)
+    \setlength{\baselineskip}{25bp}
+    % 清除段间距
+    \setlength{\parskip}{0pt}
+}{}{}
+\apptocmd{\tableofcontents}{
+    \pagestyle{empty} % cls/apptocmd 由本皮肤统一处理：目录内容后改回 empty
+    \clearpage
+    \endgroup
+}{}{}
+\makeatother
+
+\renewcommand{\contentsname}{目\quad 录}
+
+% 章标题：宋体四号，点线
+\titlecontents{chapter}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao\thecontentspage}
+
+% 节标题：宋体四号，缩进 2em，点线
+\titlecontents{section}[2em]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao\thecontentspage}
+
+% 小节标题 (虽然 tocdepth=1 不显示，但定义着以防万一)
+\titlecontents{subsection}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao(\thecontentspage)}
+
+% 小小节标题
+\titlecontents{subsubsection}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao(\thecontentspage)}

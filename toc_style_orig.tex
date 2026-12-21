@@ -1,0 +1,47 @@
+% =======================================================
+%   目录样式 C（原版样式）
+% =======================================================
+% 由 hust_thesis.cls 在"目录设置"处 \input{toc_style_orig} 加载。
+% 切换样式：把 cls 中的 \input{toc_style_orig} 改为 toc_style_a / toc_style_b。
+% 1. 中文宋体，英文/数字 Times New Roman (由主字体保证)
+% 2. 字号：四号 (\sihao)
+% 3. 页码加括号（仅小节层级；章/节级无括号）
+% 4. 点线引导
+% 5. 章节标题为纯数字（ctex 本章 name={} 设置），摘要/Abstract 不进目录
+
+\RequirePackage{etoolbox}
+\pretocmd{\tableofcontents}{
+    \pagestyle{empty}
+    \begingroup
+    % 强制设置单倍行距，消除 \linespread{1.5} 的影响
+    \linespread{1.0}\selectfont
+    % 设置行距：固定值 25 磅 (bp)
+    \setlength{\baselineskip}{25bp}
+    % 清除段间距
+    \setlength{\parskip}{0pt}
+}{}{}
+\apptocmd{\tableofcontents}{\endgroup\pagestyle{fancy}}{}{}
+
+% 章标题：黑体，三号，点线，页码宋体四号
+\titlecontents{chapter}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao\thecontentspage}
+
+% 节标题：宋体，四号，点线，页码宋体四号
+\titlecontents{section}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao\thecontentspage}
+
+% 小节标题 (虽然 tocdepth=1 不显示，但定义着以防万一)
+\titlecontents{subsection}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao(\thecontentspage)}
+
+% 小小节标题
+\titlecontents{subsubsection}[0pt]{\addvspace{0pt}\songti\sihao}
+    {\thecontentslabel\quad}
+    {}
+    {\titlerule*[0.5pc]{.}\songti\sihao(\thecontentspage)}

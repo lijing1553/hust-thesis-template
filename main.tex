@@ -1,0 +1,368 @@
+% !TEX program = xelatex
+% !TeX compiler = xelatex
+% =======================================================
+%   华中科技大学博士学位论文 LaTeX 模板
+%   入口文件：main.tex（纯 LaTeX 前置页）/ main_word.tex（Word 前置页）
+%   编译方式：XeLaTeX + Biber（详见 README.md）
+%   说明：本模板中的全部文字均为占位示例，不含任何真实论文内容。
+% =======================================================
+\documentclass{hust_thesis}
+
+% ===== 前置页方式开关 =====
+% 默认由本文件内的 LaTeX 代码生成封面与声明（main.tex 可独立编译）。
+% 使用 main_word.tex 编译时，会在读入本文件前定义 \wordfrontmatterflag，
+% 从而跳过 LaTeX 封面，只编译摘要及之后的内容，供 Word 前置页合并使用。
+\newif\ifwordfrontmatter
+\ifdefined\wordfrontmatterflag\wordfrontmattertrue\fi
+
+% =======================================================
+%   论文信息（请按实际情况填写）
+%   这些宏仅用于封面与英文封面；正文内容请在 chapter/ 目录中编写。
+% =======================================================
+\newcommand{\thesistitlecn}{学位论文中文题目}
+\newcommand{\thesistitleen}{English Title of the Dissertation}
+\newcommand{\candidatecn}{姓名}
+\newcommand{\candidateen}{Firstname Lastname}
+\newcommand{\majorcn}{学科专业名称}
+\newcommand{\majoren}{Major Name}
+\newcommand{\supervisorcn}{导师姓名\quad 教授}
+\newcommand{\supervisoren}{Prof.~Supervisor Name}
+\newcommand{\defensedate}{20XX 年 XX 月}
+\newcommand{\defensedateen}{Month, 20XX}
+
+% 如需修改页眉文字，取消下面一行注释并填写：
+% \renewcommand{\hustheadertext}{华中科技大学博士学位论文}
+
+% =======================================================
+%   论文正文常用宏包与版式设置
+% =======================================================
+\usepackage[ruled,linesnumbered,algochapter]{algorithm2e}
+\renewcommand{\algorithmcfname}{算法}
+\SetAlgoCaptionSeparator{\ }
+\renewcommand{\thealgocf}{\thechapter.\arabic{algocf}}
+\SetKwInOut{KwIn}{输入}
+\SetKwInOut{KwOut}{输出}
+\SetKwInOut{Input}{输入}
+\SetKwInOut{Output}{输出}
+\SetAlFnt{\fontsize{10.5pt}{14.5pt}\selectfont}
+\SetAlCapFnt{\fontsize{10.5pt}{15.75pt}\selectfont}
+\SetAlCapNameFnt{\fontsize{10.5pt}{15.75pt}\selectfont\bfseries}
+
+% 公式编号采用“章.序号”格式，如 (1.1)
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+% 浮动体不得早于源码位置出现
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{shapes,arrows,positioning,matrix,trees,fit,backgrounds,shadows,patterns,decorations.pathreplacing}
+% 关闭阴影样式，避免边界框向下扩展
+\tikzset{drop shadow/.style={}}
+\tikzset{circular drop shadow/.style={}}
+
+\usepackage{booktabs}
+\usepackage{comment}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{float}   % 提供 [H] 精确放置
+\setlist[enumerate,1]{label=\arabic*）, ref=\arabic*, leftmargin=0pt, itemindent=2em, listparindent=-2em}
+\setlist[enumerate,2]{label=（\arabic*）, ref=\theenumi.\arabic*, leftmargin=0pt, itemindent=2em, listparindent=-2em}
+
+% ===== 统一浮动体与正文间距 =====
+\AtBeginDocument{%
+	\setlength{\textfloatsep}{5pt plus 10pt minus 1pt}%
+	\setlength{\intextsep}{6pt plus 10pt minus 1pt}%
+	\setlength{\floatsep}{3pt plus 8pt minus 1pt}%
+	\setlength{\dbltextfloatsep}{0pt}%
+	\setlength{\dblfloatsep}{0pt}%
+
+	\setlength{\abovecaptionskip}{3pt}%
+	\setlength{\belowcaptionskip}{0pt}%
+	\setlength{\parskip}{0pt}%
+
+	\setcounter{topnumber}{5}
+	\setcounter{bottomnumber}{5}
+	\setcounter{totalnumber}{10}
+	\renewcommand{\topfraction}{0.90}
+	\renewcommand{\bottomfraction}{0.70}
+	\renewcommand{\textfraction}{0.10}
+	\renewcommand{\floatpagefraction}{0.88}% 避免“整页只有一张图”
+	\renewcommand{\dbltopfraction}{0.95}
+	\renewcommand{\dblfloatpagefraction}{0.85}
+}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\g@addto@macro\@floatboxreset{\setlength{\parskip}{0pt}}
+\makeatother
+
+% =======================================================
+%   参考文献（biblatex + biber）
+%   条目写在与 main.tex 同级的 references.bib 中
+% =======================================================
+\hustaddbibresource{references.bib}
+\urlstyle{same}
+
+\setlength{\emergencystretch}{3em}
+
+% ====== 版面对照检查网格（可选；交稿前保持 false）======
+\newif\ifcheckgrid
+\checkgridfalse
+\ifcheckgrid
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \draw[gray!20,line width=0.2pt] (current page.north west) grid[step=0.5cm] (current page.south east);
+    \draw[gray!45,line width=0.4pt] (current page.north west) grid[step=1cm] (current page.south east);
+  \end{tikzpicture}%
+}
+\fi
+
+\begin{document}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{0pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\setlength{\floatsep}{6pt}
+\raggedbottom
+\clubpenalty=0
+\widowpenalty=0
+
+\ifwordfrontmatter\else
+% ==================== 封面 (Cover Page) ====================
+\thispagestyle{empty}
+
+% --- 顶部信息区 ---
+\noindent
+\begin{minipage}{\textwidth}
+    \songti\wuhao
+    \begin{tabular}{@{}p{0.5\textwidth-1\tabcolsep} p{0.5\textwidth-1\tabcolsep}@{}}
+        分类号 \fillin[4cm]{} & 学\qquad 号 \fillin[4cm]{} \\[0.3cm]
+        学校代码 \fillin[4cm]{10487} & 密\qquad 级 \fillin[4cm]{} \\
+    \end{tabular}
+\end{minipage}
+
+\vspace{1.5cm}
+
+% --- 中间标题区 ---
+\begin{center}
+    \includegraphics[width=8cm]{hust_logo.png}\\[1.0cm]
+
+    % 论文类别
+    {\zihao{-0} \songti \textbf{博士学位论文}}\\[0.5cm]
+    {\zihao{4} \songti (学术型 $\square$ \qquad 专业型 $\square$)}\\[1.5cm]
+
+    % 论文标题
+    {\zihao{1} \songti \textbf{\thesistitlecn}}\\[1.5cm]
+\end{center}
+
+\vfill
+
+% --- 底部信息区 ---
+\begin{center}
+    \zihao{3} \songti
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{r c}
+        \justified{学位申请人}：& \fillin[8cm]{\candidatecn} \\
+        \justified{学科专业}：  & \fillin[8cm]{\majorcn} \\
+        \justified{指导教师}：  & \fillin[8cm]{\supervisorcn} \\
+        \justified{答辩日期}：  & \fillin[8cm]{\defensedate} \\
+    \end{tabular}
+\end{center}
+
+\newpage
+
+\pagestyle{empty}
+
+% =======================================================
+%   英文封面 (English Title Page)
+% =======================================================
+\vspace*{1.5cm}
+\begin{center}
+    {\fontsize{15pt}{22pt}\selectfont\bfseries
+    A Dissertation Submitted in Partial Fulfillment of the Requirements \\
+    for the Degree of Doctor of Engineering}
+
+    \vspace{2.5cm}
+
+    {\fontsize{18pt}{27pt}\selectfont\bfseries
+    \thesistitleen}
+
+    \vspace{2.5cm}
+
+    {\fontsize{15pt}{22pt}\selectfont
+    \renewcommand{\arraystretch}{1.8}
+    \begin{tabular}{rl}
+        Ph.D.~Candidate: & \candidateen \\
+        Major:            & \majoren \\
+        Supervisor:       & \supervisoren \\
+    \end{tabular}}
+
+    \vfill
+
+    {\fontsize{15pt}{22pt}\selectfont
+    Huazhong University of Science and Technology \\
+    Wuhan 430074, P.~R.~China \\
+    \defensedateen}
+\end{center}
+
+\newpage
+\thispagestyle{empty}
+
+% =======================================================
+%   独创性声明
+% =======================================================
+\vspace*{2cm}
+\begin{center}
+    {\heiti\sanhao 独创性声明}
+\end{center}
+
+\vspace{1.5cm}
+
+{\songti\xiaosi
+本人声明所呈交的学位论文是我个人在导师指导下进行的研究工作及取得的研究成果。
+尽我所知，除文中已经标明引用的内容外，本论文不包含任何其他个人或集体已经发表
+或撰写过的研究成果。对本文的研究做出贡献的个人和集体，均已在文中以明确方式标
+明。本人完全意识到本声明的法律结果由本人承担。
+
+\vspace{4cm}
+
+\noindent 学位论文作者签名：\hspace{4cm}
+
+\vspace{0.5cm}
+
+\noindent 日期：\hspace{2cm}年\hspace{1.5cm}月\hspace{1.5cm}日
+}
+
+\newpage
+\thispagestyle{empty}
+
+% =======================================================
+%   学位论文版权使用授权书
+% =======================================================
+\begin{center}
+    {\heiti\sanhao 学位论文版权使用授权书}
+\end{center}
+
+\vspace{1.5cm}
+
+{\songti\xiaosi
+本学位论文作者完全了解学校有关保留、使用学位论文的规定，即：学校有权保留并向
+国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅。本人授权华中
+科技大学可以将本学位论文的全部或部分内容编入有关数据库进行检索，可以采用影印、
+缩印或扫描等复制手段保存和汇编本学位论文。
+
+\vspace{1.5cm}
+
+本论文属于\hspace{1cm}
+\makebox[2cm][l]{保密$\square$}，在\hspace{1cm}年解密后适用本授权书。\\
+\makebox[2cm][l]{不保密$\square$}。
+
+\vspace{0.5cm}
+
+（请在以上方框内打``$\surd$''）
+
+\vspace{4cm}
+
+\noindent 学位论文作者签名：\hspace{2cm}指导教师签名：
+
+\vspace{0.5cm}
+
+\noindent 日期：\hspace{0.5cm}年\hspace{1.5cm}月\hspace{1.5cm}日\hspace{1.5cm}
+日期：\hspace{0.5cm}年\hspace{1.5cm}月\hspace{1.5cm}日
+}
+
+\pagestyle{fancy}
+\fi
+
+% =======================================================
+%   前置部分 (Front Matter)
+% =======================================================
+\frontmatter
+\pagenumbering{Roman}
+
+% 中文摘要
+\begin{cnabstract}
+本模板用于演示华中科技大学博士学位论文的排版格式，不包含任何真实论文内容。请将本段替换为论文的中文摘要。摘要通常概述研究背景、面临的问题、提出的方法、主要结果与结论，并保持表述客观、准确。模板已预置字体、页眉页脚、图表题注、公式编号、脚注与参考文献等版式，使用时只需填写自己的内容。
+
+下面的文字仅用于检查摘要环境的行距、缩进与分页效果，可整段删除。关键词一般给出 3 至 5 个，中文关键词之间用分号分隔。
+
+\cnkeywords{示例关键词；模板；学位论文排版}
+\end{cnabstract}
+
+% 英文摘要
+\begin{enabstract}
+\fontsize{12pt}{14.5pt}\selectfont
+This template demonstrates the layout of a doctoral dissertation at Huazhong University of Science and Technology. It contains no content from any real dissertation. Replace this paragraph with the English abstract of your dissertation. The abstract should summarize the research background, the problem addressed, the proposed method, the main results, and the conclusions in an objective and precise manner. Fonts, headers, captions, equation numbering, footnotes, and bibliography styles are already configured, so you only need to fill in your own content.
+
+The text below is provided only to check line spacing, indentation, and page breaking in the abstract environment. It can be deleted entirely. Three to five keywords are usually given, separated by commas.
+
+\par
+\begingroup\hyphenpenalty=10000\relax
+\vspace{3pt}
+\noindent\textbf{Key words:} Example keyword, Template, Thesis typesetting\par
+\endgroup
+\end{enabstract}
+\clearpage
+
+% 目录
+\tableofcontents
+
+% =======================================================
+%   正文部分 (Main Matter)
+% =======================================================
+\mainmatter{}
+\pagenumbering{arabic}
+
+\input{chapter/chapter1_intro}
+\input{chapter/chapter2_example}
+\input{chapter/chapter3_example}
+\input{chapter/chapter4_example}
+\input{chapter/chapter5_conclusion}
+
+% =======================================================
+%   后置部分 (Back Matter)
+% =======================================================
+
+% 致谢
+\chapter*{致 谢}
+\addcontentsline{toc}{chapter}{致 谢}
+
+在此填写致谢内容，建议感谢导师、课题组同学、家人以及提供支持的基金或项目。请注意，致谢中不宜出现与论文评价无关的个人信息；正式提交前请删除本提示。
+
+% 参考文献
+\hustprintbibliography
+
+% 附录示例
+\appendix
+
+% 附录 1
+\chapter{攻读学位期间取得的研究成果}
+\section*{发表与录用论文}
+此处填写攻读学位期间发表或录用的论文，建议逐条列出作者、题目、期刊或会议、年份及署名单位。以下为占位条目，请删除后替换为真实信息：
+\begin{enumerate}
+    \item 示例成果一：论文题目、期刊或会议、年份。
+    \item 示例成果二：论文题目、期刊或会议、年份。
+\end{enumerate}
+
+\section*{其他成果}
+此处可填写专利、软件著作权、获奖或参与项目等情况；如无相关内容，可删除本节。
+
+% 附录 2
+\chapter{中英文缩写对照表}
+% 两列无边框：缩写 | 英文全称（中文全称），按缩写字母序排列
+\begin{longtable}{>{\songti\raggedright\arraybackslash}p{3.2cm} >{\songti\raggedright\arraybackslash}p{11.35cm}}
+API & Application Programming Interface（应用程序编程接口）\\
+CPU & Central Processing Unit（中央处理器）\\
+GPU & Graphics Processing Unit（图形处理器）\\
+LaTeX & Lamport's TeX（排版系统）\\
+PDF & Portable Document Format（便携式文档格式）\\
+\end{longtable}
+
+\end{document}
