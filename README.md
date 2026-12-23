@@ -24,6 +24,7 @@
 - 公式按“章.序号”编号，图表与公式支持交叉引用；
 - 按 GB/T 7714 风格定制的 biblatex 参考文献格式，覆盖常见文献类型，正文引用为上标方括号序号；
 - 支持中英文摘要、关键词、致谢、参考文献与附录；
+- 附录示例覆盖成果清单、成果与论文章节关系网格表、科研项目与中英文缩写表，其中关系表按学校 Word 模板使用五列网格表且不显示表题；
 - 目录样式可在 `toc_style_*.tex` 之间切换。
 
 ## 快速开始
@@ -108,7 +109,7 @@ python scripts/merge_pdf.py --body main.pdf --body-skip 4
 
 纯 LaTeX 模式可以直接在 Overleaf 中编译。也可以使用一键导入链接（导入的是纯 LaTeX 模式，Word 前置页的导出与合并需在本地完成）：
 
-[Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/lijing1553/hust-thesis-template/releases/download/v1.0.0/hust-thesis-template-overleaf.zip)
+[Open in Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/lijing1553/hust-thesis-template/releases/latest/download/hust-thesis-template-overleaf.zip)
 
 也可以从 [Releases](https://github.com/lijing1553/hust-thesis-template/releases) 下载 `hust-thesis-template-overleaf.zip`。该压缩包已把 `main.tex` 放在根目录，方便 Overleaf 直接识别。
 
@@ -224,7 +225,12 @@ hust-thesis-template/
 ### 5. 附录与后置部分
 
 - 致谢在 `main.tex` 的 `\chapter*{致 谢}` 处；
-- 附录示例位于 `main.tex` 的 `\appendix` 之后，可替换为你的成果清单、缩写表或其他补充材料；
+- 附录示例位于 `main.tex` 的 `\appendix` 之后，已按学校 Word 参考模板给出四类常见附录：
+  1. 攻读学位期间取得的研究成果（含“发表与接收论文”与“其他合作论文”两个小节）；
+  2. 公开发表的学术成果与博士学位论文的关系（五列网格表，与 Word 模板一致，不显示表题）；
+  3. 攻读学位期间参加的科研项目；
+  4. 中英文缩写对照表（两列无边框，按缩写字母序排列，无表头）。
+- 答辩委员会决议通常由答辩委员会提供，模板未预置；如需加入，可在 `\appendix` 后增加 `\chapter{答辩委员会决议}`；
 - 如果不需要某一附录，删除对应的 `\chapter{...}` 及其内容即可。
 
 ### 6. 目录样式

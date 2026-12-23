@@ -340,23 +340,62 @@ The text below is provided only to check line spacing, indentation, and page bre
 \hustprintbibliography
 
 % 附录示例
+% 按学校 Word 参考模板的常见顺序组织：
+%   攻读学位期间取得的研究成果 → 成果与学位论文的关系 →
+%   攻读学位期间参加的科研项目 → 中英文缩写对照表。
+% 如学校要求把答辩委员会决议放在附录最前，可在 \appendix 后增加：
+%   \chapter{答辩委员会决议} ...
 \appendix
 
 % 附录 1
 \chapter{攻读学位期间取得的研究成果}
-\section*{发表与录用论文}
-此处填写攻读学位期间发表或录用的论文，建议逐条列出作者、题目、期刊或会议、年份及署名单位。以下为占位条目，请删除后替换为真实信息：
+\section*{发表与接收论文}
+此处填写攻读学位期间发表或接收的论文。每条建议依次给出作者、题目、期刊或会议、年份、
+卷期页码或 DOI，并在括号中注明收录等级与第一署名单位。以下均为占位示例，请替换为真实信息：
 \begin{enumerate}
-    \item 示例成果一：论文题目、期刊或会议、年份。
-    \item 示例成果二：论文题目、期刊或会议、年份。
+    \item \textbf{作者一}, 作者二. 论文题目[J]. 期刊名称, 年份, 卷(期): 页码. DOI: 10.XXXX/XXXXXX. （CCF-A 类期刊；SCI 源刊；第一署名单位：华中科技大学）
+
+    \item \textbf{作者一}, 作者二, 作者三. 论文题目[C]. In Proceedings of the Conference Name, 年份, 页码. DOI: 10.XXXX/XXXXXX. （CCF-A 类会议；EI 收录；第一署名单位：华中科技大学）
 \end{enumerate}
 
-\section*{其他成果}
-此处可填写专利、软件著作权、获奖或参与项目等情况；如无相关内容，可删除本节。
+\section*{其他合作论文}
+此处填写非第一作者的合作论文，标注作者顺序与第一署名单位；如无相关内容，可删除本节。
+\begin{enumerate}
+    \item 作者一, 作者二, \textbf{作者三}. 论文题目[C]. In Proceedings of the Conference Name, 年份. DOI: 10.XXXX/XXXXXX. （CCF-A 类会议；第 3 作者；第一署名单位：华中科技大学）
+\end{enumerate}
 
 % 附录 2
+\chapter{公开发表的学术成果与博士学位论文的关系}
+% 按学校 Word 模板使用五列网格表：序号、成果名称、成果形式、成果主要内容、与学位论文对应的关系。
+% 学校 Word 模板不显示表题，因此这里不加 \caption；如学校要求表题，再自行补充。
+\begin{center}
+\renewcommand{\baselinestretch}{1.0}%
+\setlength{\tabcolsep}{4pt}%
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{0.9cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}X|}
+\hline
+序号 & 成果名称 & 成果形式 & 成果主要内容 & 与学位论文对应的关系 \\
+\hline
+1 & 成果一 & 期刊论文（期刊名称，CCF-A 类期刊，年份） & 用一句话概括成果的主要方法与结论 & 第 2 章 示例章节名 \\
+\hline
+2 & 成果二 & 会议论文（会议全称，会议年份，CCF-A 类会议） & 用一句话概括成果的主要方法与结论 & 第 3 章 示例章节名 \\
+\hline
+3 & 成果三 & 会议论文（会议全称，会议年份，CCF-B 类会议） & 用一句话概括成果的主要方法与结论 & 第 4 章 示例章节名 \\
+\hline
+\end{tabularx}
+\end{center}
+
+% 附录 3
+\chapter{攻读学位期间参加的科研项目}
+此处填写参与的科研项目，建议给出项目名称、项目编号、起止时间与担任角色；以下为占位示例。
+\begin{enumerate}
+    \item 项目名称，项目编号，起止时间，担任角色：核心成员（负责的具体工作）。
+    \item 项目名称，项目编号，起止时间，担任角色：参与。
+\end{enumerate}
+
+% 附录 4
 \chapter{中英文缩写对照表}
-% 两列无边框：缩写 | 英文全称（中文全称），按缩写字母序排列
+% 两列无边框：缩写 | 英文全称（中文全称），按缩写字母序排列。
+% Word 模板中的虚线只是屏幕网格线，打印时不显示，故此处不加边框与表头。
 \begin{longtable}{>{\songti\raggedright\arraybackslash}p{3.2cm} >{\songti\raggedright\arraybackslash}p{11.35cm}}
 API & Application Programming Interface（应用程序编程接口）\\
 CPU & Central Processing Unit（中央处理器）\\
